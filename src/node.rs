@@ -147,7 +147,7 @@ impl Directory {
             walk_root: AtomicBool::new(false),
             anchored: AtomicBool::new(false),
             fd: DirFd::default(),
-            children: HashMap::with_hasher(DirTreeXxh3Hasher).into(),
+            children: HashMap::with_hasher(DirTreeXxh3Hasher::default()).into(),
         }
     }
 

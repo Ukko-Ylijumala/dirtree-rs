@@ -31,8 +31,10 @@ git = "https://github.com/Ukko-Ylijumala/size-of"
 version = "0.1.7"
 optional = true
 
+# 0.4.1: QuickXxh3Builder
 [dependencies.custom_xxh3]
 git = "https://github.com/Ukko-Ylijumala/custom_xxh3"
+version = "0.4.1"
 
 [dependencies.dirhandle]
 git = "https://github.com/Ukko-Ylijumala/dirhandle-rs"

@@ -524,7 +524,7 @@ impl DirTree {
             passing.push(e);
         }
         let mut disk: DirTreeHashMap<u32, &EntryExt> =
-            DirTreeHashMap::with_capacity_and_hasher(passing.len(), DirTreeXxh3Hasher);
+            DirTreeHashMap::with_capacity_and_hasher(passing.len(), DirTreeXxh3Hasher::default());
         for (batch, batch_entries) in names
             .chunks(ENTRY_BATCH_MIN)
             .zip(passing.chunks(ENTRY_BATCH_MIN))
