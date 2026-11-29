@@ -42,7 +42,7 @@ version = "0.7.2"
 
 [dependencies.stringstore]
 git = "https://github.com/Ukko-Ylijumala/stringstore-rs"
-version = "0.5.0"
+version = "0.5.1"
 
 [dependencies.timesince]
 version = "0.3.4"
