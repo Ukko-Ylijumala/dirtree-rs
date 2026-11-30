@@ -49,7 +49,7 @@ version = "0.3.4"
 git = "https://github.com/Ukko-Ylijumala/timesince-rs"
 
 [dependencies.miniutils]
-version = "0.3.5"
+version = "0.3.8"
 git = "https://github.com/Ukko-Ylijumala/miniutils-rs"
 default-features = false
 
@@ -58,7 +58,7 @@ ctor = "0.2"
 tempfile = "3.10"
 
 [dev-dependencies.miniutils]
-version = "0.3.5"
+version = "0.3.8"
 git = "https://github.com/Ukko-Ylijumala/miniutils-rs"
 default-features = false
 features = ["testtree"]
