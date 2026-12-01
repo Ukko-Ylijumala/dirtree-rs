@@ -38,7 +38,7 @@ version = "0.4.1"
 
 [dependencies.dirhandle]
 git = "https://github.com/Ukko-Ylijumala/dirhandle-rs"
-version = "0.7.2"
+version = "0.7.3"
 
 [dependencies.stringstore]
 git = "https://github.com/Ukko-Ylijumala/stringstore-rs"

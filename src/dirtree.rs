@@ -15,7 +15,7 @@ use super::utils::{PATH_SEP, abs_path, panic_message, path_parts};
 
 use dirhandle::{
     CheckedOutHandle, DirFd, DirHandle, EntryExt, OpenHandles, partition_dirs_first, path_fd_at,
-    path_fd_beneath,
+    path_fd_beneath, path_fd_of,
     nix::{
         fcntl::{OFlag, open, readlinkat},
         sys::stat::Mode,
@@ -2587,8 +2587,7 @@ impl WalkState {
 
 /// An `O_PATH` fd of the directory at `path`, symlinks followed: a root's, see [DirAt::Path].
 fn path_fd_by_path(path: &Path) -> Result<OwnedFd, Error> {
-    let flags: OFlag = OFlag::O_PATH | OFlag::O_DIRECTORY | OFlag::O_CLOEXEC;
-    Ok(open(path, flags, Mode::empty())?)
+    Ok(path_fd_of(path)?)
 }
 
 /**

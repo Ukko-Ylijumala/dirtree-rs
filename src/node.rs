@@ -18,10 +18,7 @@ use super::osname::decode_os;
 use super::utils::PATH_SEP;
 use super::visitor::{SCOPE_NONE, ScopeTag};
 
-use dirhandle::{
-    DirFd,
-    nix::{dir::Type, sys::stat::SFlag},
-};
+use dirhandle::{DirFd, EntryType, nix::dir::Type};
 use stringstore::UniqueStrStore;
 
 use parking_lot::RwLock;
@@ -485,16 +482,7 @@ impl Directory {
 
 /// The entry type a `st_mode` names; [None] for one no file can have.
 pub(super) fn mode_type(mode: u32) -> Option<Type> {
-    Some(match SFlag::from_bits_truncate(mode) & SFlag::S_IFMT {
-        SFlag::S_IFDIR => Type::Directory,
-        SFlag::S_IFREG => Type::File,
-        SFlag::S_IFLNK => Type::Symlink,
-        SFlag::S_IFIFO => Type::Fifo,
-        SFlag::S_IFSOCK => Type::Socket,
-        SFlag::S_IFCHR => Type::CharacterDevice,
-        SFlag::S_IFBLK => Type::BlockDevice,
-        _ => return None,
-    })
+    EntryType::from_mode(mode).entry_t()
 }
 
 /**
