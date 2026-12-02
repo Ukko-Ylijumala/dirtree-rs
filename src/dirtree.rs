@@ -2587,7 +2587,7 @@ impl WalkState {
 
 /// An `O_PATH` fd of the directory at `path`, symlinks followed: a root's, see [DirAt::Path].
 fn path_fd_by_path(path: &Path) -> Result<OwnedFd, Error> {
-    Ok(path_fd_of(path)?)
+    path_fd_of(path)
 }
 
 /**

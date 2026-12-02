@@ -45,10 +45,9 @@ use super::conf::NodeCounts;
 use super::dirtree::NewChild;
 use super::node::{Child, DirTreeHashMap, Directory, FileEntry, FileKind, NodeRef, ctime_stamp};
 use super::osname::{decode_os, encode_os};
-use super::utils::proc_fd_path;
 use super::visitor::{DirContext, FileContext, FileVerdict, ScopeTag, Visitor, WalkContext};
 
-use dirhandle::{DirHandle, EntryExt, nix::{fcntl::readlink, sys::stat::fstat}};
+use dirhandle::{DirFd, DirHandle, EntryExt, nix::sys::stat::fstat};
 use rayon::prelude::*;
 use timesince::SecondsSinceEpoch;
 use tracing::{debug, instrument, trace};
@@ -793,14 +792,17 @@ impl DirTree {
     /**
     The tree's directory open as `fd`, for a change source that reports
     a directory by an fd or a file handle (fanotify; `open_by_handle_at`
-    gives the fd). Found by the path the kernel has for the fd, and
-    checked by inode, so [None] for a directory the tree does not hold,
-    one removed since, or one the tree knows by another path (a walk root
-    named through a symlink: the kernel's path has none).
+    gives the fd). Found by the path the kernel has for the fd
+    (dirhandle's `DirFd::path`, which has none for a directory unlinked
+    since, where a bare `readlink` gives its old path with ` (deleted)`
+    after it), and checked by inode, so [None] for a directory the tree
+    does not hold, one removed since, or one the tree knows by another
+    path (a walk root named through a symlink: the kernel's path has
+    none).
     */
     pub fn dir_by_fd(&self, fd: BorrowedFd<'_>) -> Option<Arc<Directory>> {
         let st: libc::stat = fstat(fd).ok()?;
-        let path = readlink(proc_fd_path(fd).as_str()).ok()?;
+        let path: PathBuf = DirFd::new(&fd).path().ok()?;
         let dir: Arc<Directory> = self.get_dir(encode_os(&path).as_ref())?;
         (dir.inode() == st.st_ino).then_some(dir)
     }
